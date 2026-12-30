@@ -10,7 +10,7 @@ const fs = require("fs");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = path.join(require("os").tmpdir(), "cartiva-data");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const db = new Database(path.join(DATA_DIR, "cartiva.db"));
 db.pragma("journal_mode = WAL");
